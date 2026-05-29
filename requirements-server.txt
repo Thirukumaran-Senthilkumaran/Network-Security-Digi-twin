@@ -1,0 +1,28 @@
+# Server-side stack: FastAPI API, Supabase auth, network discovery, tests.
+#
+# NOT needed for the Streamlit Community Cloud showcase deploy — `app.py` boots
+# fine without these. Required only for:
+#   - Running `api/main.py` (FastAPI service)
+#   - Live discovery via SNMP / SSH / vCenter
+#   - Supabase-backed auth in production
+#   - Test suite
+#
+# Install alongside the lean runtime:
+#     py -m pip install -r requirements.txt -r requirements-server.txt
+
+# FastAPI service
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+
+# Supabase auth + storage
+supabase>=2.4.0
+
+# Discovery adapters (lazy-imported by twin/snmp_adapter.py, twin/ssh_adapter.py,
+# twin/real_vmware_adapter.py — only required when scanning real networks)
+pyvmomi>=8.0.0.1.2
+pysnmp>=7.0.4
+paramiko>=3.4.0
+
+# Test runner
+pytest==8.0.0
+pytest-asyncio>=0.23.0
