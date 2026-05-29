@@ -1,17 +1,24 @@
 # Streamlit-only runtime (used by Streamlit Community Cloud + Dockerfile.streamlit).
 #
-# This is the lean dependency set needed for the Streamlit UI to boot and serve
-# the showcase. Heavy server-side deps (FastAPI service, Supabase, network
-# discovery libraries) live in `requirements-server.txt` and are NOT needed
-# here — the relevant code paths import them lazily with try/except guards.
+# Version notes:
+# - Streamlit Cloud's new uv-based builds use Python 3.14 by default and IGNORE
+#   `runtime.txt`. The pins below are intentionally chosen to have prebuilt
+#   cp314 wheels on PyPI so no source build (and no zlib/libjpeg headers)
+#   is needed in the sandbox.
+# - Older pins (streamlit==1.31.0, pandas==2.2.0) tried to compile pillow
+#   and pandas from source on Python 3.14 and failed in CI.
+# - Our code only uses stable Streamlit APIs (st.container(border=True),
+#   st.write_stream, st.expander) so any 1.40+ build works fine.
 #
-# If you need the full stack for local development:
+# Heavy server-side deps (FastAPI, Supabase, network discovery) live in
+# `requirements-server.txt` and are NOT needed for the showcase.
+# Full local stack:
 #     py -m pip install -r requirements.txt -r requirements-server.txt
 
 # Core Streamlit UI
-streamlit==1.31.0
-pandas==2.2.0
-streamlit-agraph==0.0.45
+streamlit>=1.45
+pandas>=2.2.3
+streamlit-agraph>=0.0.45
 
 # Config + HTTP (used by twin/storage.py and api/config.py at import time)
 pydantic>=2.6.0
