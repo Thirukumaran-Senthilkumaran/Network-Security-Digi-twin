@@ -476,14 +476,14 @@ def render_license_and_account():
     """Render the 'About' page.
 
     Originally the License & Account page for the SaaS pilot. Repurposed
-    as a research-portfolio showcase that presents VisiNet as part of a
-    PhD application. The function name is preserved so existing tests
+    as a research-portfolio showcase that presents VisiNet as part of
+    PhD applications. The function name is preserved so existing tests
     (``test_app_module_imports_cleanly``) and cross-references in
     ``twin/ui.py`` continue to resolve.
 
-    All candidate-specific copy is marked with ``[Your Name]`` /
-    ``[Target Program]`` / ``[your.email@example.com]`` so it is easy to
-    grep and personalise before submission.
+    The Candidate section is intentionally program-agnostic so the same
+    deployed URL can be linked from CVs and applications across multiple
+    universities and research groups.
     """
     st.header("About VisiNet — Research Portfolio")
     st.caption(
@@ -492,20 +492,16 @@ def render_license_and_account():
         "contributions, system architecture, and proposed directions."
     )
 
-    user = st.session_state.get("_visinet_current_user", {})
     settings_map = load_all_settings()
     tenants_in_use = len(settings_map)
 
     st.subheader("Candidate")
-    a1, a2 = st.columns(2)
-    with a1:
-        st.write("**Name:** [Your Name]")
-        st.write("**Current role:** [Your current role / affiliation]")
-        st.write(f"**Signed-in email:** {user.get('email', 'unknown')}")
-    with a2:
-        st.write("**Target program:** [PhD in e.g. AI for Network Systems / Cybersecurity / Systems Engineering]")
-        st.write("**Target institution(s):** [University 1, University 2]")
-        st.write("**Application cycle:** [Year]")
+    st.write("**Name:** Thirukumaran Senthilkumaran")
+    st.markdown(
+        "**Repository:** "
+        "[github.com/Thirukumaran-Senthilkumaran/Network-Security-Digi-twin]"
+        "(https://github.com/Thirukumaran-Senthilkumaran/Network-Security-Digi-twin)"
+    )
 
     st.markdown("---")
     st.subheader("Research motivation")
