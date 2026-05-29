@@ -1,0 +1,9 @@
+# Minimal install — runs only the v0.1.0 Streamlit MVP
+# Use this for fastest local startup, no SaaS layer.
+# Install: pip install -r requirements-mvp.txt
+
+streamlit==1.31.0
+pandas==2.2.0
+streamlit-agraph==0.0.45
+openai>=1.40.0
+pytest==8.0.0

@@ -1,0 +1,12 @@
+vm_name,role,vlan,ip_address,notes
+fw01,Firewall-UTM,10;20;30;40;50,10.10.10.1;10.10.20.1;10.10.30.1;10.10.40.1;10.10.50.1,Inter-VLAN gateway and policy control
+rtr01,L3-Router,20;30;40;50,10.10.20.254;10.10.30.254;10.10.40.254;10.10.50.254,Route drift test target
+dc01,AD-DNS-DHCP,20,10.10.20.10,Core identity and name services
+fs01,File-Server,20,10.10.20.20,SMB/NFS share target
+app01,Application-Server,20,10.10.20.30,Internal line-of-business app
+db01,Database-Server,20,10.10.20.40,App dependency
+bkp01,Backup-NAS,20,10.10.20.50,Backup landing zone
+dmz-web01,DMZ-Web,40,10.10.40.10,Public-facing service simulation
+win11-01,User-Endpoint,30,10.10.30.10,User path simulation
+linux-client01,User-Endpoint,30,10.10.30.20,User path simulation
+visinet-collector01,Collector-Host,10,10.10.10.30,Runs Docker collector
