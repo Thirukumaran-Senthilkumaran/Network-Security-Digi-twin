@@ -89,7 +89,7 @@ def _render_tenant_picker(settings_map):
         if at_limit:
             st.warning(
                 f"You're at the {plan.name} plan limit of {plan.tenants_allowed} tenants. "
-                "See the About page for details on the research-prototype scope."
+                "See the About page for product scope and tenant limits."
             )
         else:
             _render_add_client_form(plan, tenant_count)

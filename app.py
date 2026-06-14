@@ -475,28 +475,24 @@ def _render_config_compare_results():
 def render_license_and_account():
     """Render the 'About' page.
 
-    Originally the License & Account page for the SaaS pilot. Repurposed
-    as a research-portfolio showcase that presents VisiNet as part of
-    PhD applications. The function name is preserved so existing tests
+    Product overview for VisiNet — a cybersecurity project focused on
+    configuration risk and network visibility for SMB IT teams and MSPs.
+    The function name is preserved so existing tests
     (``test_app_module_imports_cleanly``) and cross-references in
     ``twin/ui.py`` continue to resolve.
-
-    The Candidate section is intentionally program-agnostic so the same
-    deployed URL can be linked from CVs and applications across multiple
-    universities and research groups.
     """
-    st.header("About VisiNet — Research Portfolio")
+    st.header("About VisiNet")
     st.caption(
-        "VisiNet is submitted as part of a PhD application portfolio. "
-        "This page summarises the research motivation, technical "
-        "contributions, system architecture, and proposed directions."
+        "A cybersecurity project exploring practical solutions for network "
+        "change risk, drift detection, and operational visibility — built "
+        "for small and medium businesses that lack enterprise-grade tooling."
     )
 
     settings_map = load_all_settings()
     tenants_in_use = len(settings_map)
 
-    st.subheader("Candidate")
-    st.write("**Name:** Thirukumaran Senthilkumaran")
+    st.subheader("Project")
+    st.write("**Author:** Thirukumaran Senthilkumaran")
     st.markdown(
         "**Repository:** "
         "[github.com/Thirukumaran-Senthilkumaran/Network-Security-Digi-twin]"
@@ -504,95 +500,94 @@ def render_license_and_account():
     )
 
     st.markdown("---")
-    st.subheader("Research motivation")
+    st.subheader("The problem SMBs face")
     st.markdown(
         """
-Modern enterprise and service-provider networks are configured by humans
-under time pressure, across multiple vendors, with no shared semantic
-model of what a *safe* change looks like. A single mis-applied access
-list or routing change can take down production for thousands of users,
-and post-incident reviews repeatedly point at the same root cause:
-**change risk is judged by intuition, not by evidence**.
+Small and medium businesses run on firewalls, routers, and switches from
+Cisco, Fortinet, MikroTik, and others — often managed by one or two IT
+people (or an external MSP) with no dedicated security team. When something
+breaks or gets breached, the post-mortem usually reveals the same gaps:
 
-VisiNet is a research prototype that asks:
+- **Changes ship without a safety check.** A firewall rule tweak, NAT
+  change, or ACL edit goes live based on gut feel — not on evidence.
+- **Nobody knows what "normal" looks like.** There is no approved baseline
+  to compare against, so unauthorised drift goes unnoticed for weeks.
+- **Tools are built for enterprises.** SIEMs, GRC platforms, and NCM suites
+  cost too much, take too long to deploy, and assume a SOC team SMBs do not have.
+- **Incidents are hard to explain.** When a ticket lands on someone's desk,
+  there is no plain-English summary of what changed, why it is risky, and
+  what to do next.
 
-> *Can we combine deterministic configuration analysis, a live digital
-> twin of the network, and grounded language models to turn every
-> proposed change into an explainable, ranked risk decision — before it
-> ships?*
-
-The system is designed end-to-end (parsing, risk reasoning, drift
-tracking, narrative generation, and a multi-tenant UI) so that the
-research artefacts can be evaluated against realistic operator
-workflows rather than in isolation.
+VisiNet is a working prototype that tackles these problems head-on: **check
+every change before it ships, track drift after it lands, and give operators
+evidence they can act on** — without requiring a six-figure security budget.
         """.strip()
     )
 
     st.markdown("---")
-    st.subheader("Technical contributions at a glance")
+    st.subheader("What VisiNet does")
     u1, u2, u3 = st.columns(3)
     with u1:
         render_metric_card(
             "Config Compare",
-            "Risk engine",
-            "Vendor-aware parser + rule-based finder producing Allow / Review / Block decisions with explainable drivers.",
+            "Pre-change risk check",
+            "Upload two firewall or router configs; get Allow / Review / Block with explainable findings before anything goes live.",
         )
     with u2:
         render_metric_card(
             "Digital Twin",
-            f"{tenants_in_use} tenant(s) modelled",
-            "Per-device baselines, drift detection, and approval/decision history over time.",
+            f"{tenants_in_use} client env(s) modelled",
+            "Topology map, per-device baselines, drift detection, and an auditable approve / reject workflow.",
         )
     with u3:
         render_metric_card(
             "AI Insights",
-            "Grounded LLM layer",
-            "Streams a plain-English narrative on top of the deterministic risk output — only the structured summary is sent to the model.",
+            "Plain-English summaries",
+            "Optional narrative on top of deterministic findings — only structured summaries are sent to the model, never raw config.",
         )
 
     st.markdown("---")
-    st.subheader("System pillars")
+    st.subheader("Core capabilities")
     st.caption(
-        "VisiNet is structured around three research pillars. Each one is "
-        "implemented as an independent module with its own tests, so the "
-        "contributions can be evaluated separately."
+        "Three integrated modules, each with its own test suite, designed "
+        "to work together in a single operational workflow."
     )
 
     pillars = [
         {
             "name": "Config Compare",
-            "tagline": "Deterministic risk reasoning over vendor configurations.",
+            "tagline": "Catch risky firewall and router changes before rollout.",
             "highlight": "Allow / Review / Block",
-            "meta": "Cisco IOS · ASA · Fortinet · Palo Alto · MikroTik",
+            "meta": "Cisco IOS · ASA · Fortinet · Sophos · SonicWall · MikroTik",
             "features": [
-                "Multi-vendor config parser with normalised intermediate representation",
+                "Multi-vendor config parser — interfaces, ACLs, NAT, routes, VPN, SNMP, admin access",
                 "Rule-based risk finder with severity, evidence, and decision drivers",
-                "Exportable TXT + HTML change-review reports",
-                "Backup-vs-running compare for change validation",
+                "Exportable TXT + HTML reports for change tickets and audit trails",
+                "Quick rule check for fast spot-checks without a full backup",
             ],
         },
         {
             "name": "Digital Twin",
-            "tagline": "A live, queryable model of each client's network.",
+            "tagline": "See your network, track drift, approve what is safe.",
             "highlight": "Topology + Drift",
-            "meta": "Per-device baselines · Approvals · Decision history",
+            "meta": "Baselines · Approvals · Decision history · Impact view",
             "features": [
-                "Topology graph built from discovery + collector data",
-                "Per-device state baselines with drift summary and risk findings",
-                "Approve / reject / flag workflow with auditable decision log",
-                "Impact view: blast radius from topology before a change ships",
+                "Interactive topology graph built from discovery and collector data",
+                "Per-device state baselines with structured drift diff and risk findings",
+                "Promote / reject / flag workflow with timestamped decision log",
+                "Impact tab — blast radius from topology before a change ships",
             ],
         },
         {
             "name": "AI Insights",
-            "tagline": "Grounded narratives over structured risk evidence.",
-            "highlight": "LLM, not vibes",
-            "meta": "Streamed · Cached · Token-tracked",
+            "tagline": "Turn technical findings into ticket-ready language.",
+            "highlight": "Evidence-first AI",
+            "meta": "Streamed · Cached · Token-tracked · Copy to ticket",
             "features": [
-                "Only the structured change summary leaves the host — never raw config",
-                "Live token streaming with usage + cost surfaced to the operator",
-                "Per-result cache so reruns do not re-bill the model",
-                "Copy-to-ticket markdown for Jira / ServiceNow workflows",
+                "Only structured change summaries leave the host — raw config never does",
+                "Live streaming narrative with token usage surfaced to the operator",
+                "Session cache so reruns do not re-bill the API",
+                "One-click markdown export for Jira, ServiceNow, or email",
             ],
         },
     ]
@@ -623,55 +618,75 @@ workflows rather than in isolation.
                 st.write(f"- {feature}")
 
     st.markdown("---")
-    st.subheader("Open research questions")
+    st.subheader("Who this is for")
     st.markdown(
         """
-- **RQ1.** How do we measure the *quality* of an automated change-risk
-  decision against expert operator judgement, and what evaluation
-  dataset enables fair comparison across vendors?
-- **RQ2.** Can a digital-twin representation of a network reduce the
-  mean-time-to-detect for unauthorised configuration drift, and by how
-  much, relative to log-only baselines?
-- **RQ3.** What guarantees can we give about LLM-generated change
-  narratives when the model only sees structured, non-sensitive
-  summaries — and how do operators calibrate trust in those narratives?
-- **RQ4.** How does the multi-tenant, per-device approval model scale
-  to large managed-service-provider estates without becoming a new
-  source of toil?
+| Audience | How VisiNet helps |
+|----------|-------------------|
+| **SMB IT admins** | Validate firewall changes before they break production; spot drift without a SIEM |
+| **MSPs / IT consultancies** | Manage multiple client environments from one dashboard; export evidence for change tickets |
+| **Security analysts (junior / generalist)** | Get structured risk findings and plain-English narratives without reading raw IOS configs |
+| **Change managers** | Block / Review / Allow decisions with auditable history per device |
         """.strip()
     )
 
-    st.subheader("Proposed PhD directions")
+    st.subheader("Problems VisiNet is designed to solve")
     st.markdown(
         """
-1. **Formalising change-risk semantics.** A vendor-agnostic
-   intermediate representation for configuration intent, with a
-   companion risk algebra that can be checked, learned from, and
-   ablated.
-2. **Verifiable digital twins.** Continuous reconciliation between
-   discovered state, declared baselines, and risk findings, with
-   provable freshness bounds.
-3. **Trust-calibrated AI assistance.** Hybrid pipelines where
-   deterministic analysers are the source of truth and LLMs are
-   constrained to narrate, summarise, and surface — never to invent —
-   change evidence.
-4. **Operator-in-the-loop evaluation.** A study design that measures
-   decision speed, decision quality, and operator confidence on real
-   change tickets, using VisiNet as the instrument.
+1. **"We changed the firewall and took down email."**
+   Config Compare diffs the before/after configs and flags high-risk changes
+   (new public SSH, weak SNMP community, dangerous NAT port-forwards) before
+   rollout.
+
+2. **"Something changed but we don't know when or who approved it."**
+   The Digital Twin stores signed baselines, compares live state to the
+   approved baseline, and logs every promote / reject / flag decision.
+
+3. **"Our tools don't talk to each other."**
+   VisiNet combines parsing, risk scoring, topology, drift, and optional
+   AI narrative in one place — no separate NCM + SIEM + ticketing glue.
+
+4. **"We can't afford enterprise NCM or GRC."**
+   Built as an open, deployable prototype: Streamlit UI, FastAPI backend,
+   on-prem collector for real network discovery, multi-tenant from day one.
+
+5. **"Incidents take too long to triage."**
+   Ticket Metrics rolls up change activity per tenant; AI Insights turns
+   structured findings into copy-paste markdown for incident tickets.
+        """.strip()
+    )
+
+    st.subheader("Technical stack")
+    st.markdown(
+        """
+- **Python** — config parsers, risk engine, digital twin logic, collector agent
+- **Streamlit** — operational UI (Config Compare, Digital Twin, Ticket Metrics)
+- **FastAPI** — REST API for auth, tenants, collector ingest, cloud connectors
+- **Supabase** — Auth + Postgres with row-level security (multi-tenant ready)
+- **Docker** — on-prem collector for SNMP / SSH / VMware discovery at client sites
+- **OpenAI** (optional) — grounded narrative layer on top of deterministic output
+        """.strip()
+    )
+
+    st.markdown("---")
+    st.subheader("Roadmap")
+    st.markdown(
+        """
+- **Now:** Config Compare (6 vendors), Digital Twin with baselines and drift,
+  AI Insights beta, multi-tenant demo data
+- **Next:** Production Supabase auth, cloud API connectors (Meraki, UniFi),
+  on-prem collector pilot with real SNMP discovery
+- **Later:** Public Next.js landing page, scheduled drift alerts, SSO for MSPs,
+  audit export (CSV / JSON) for compliance reviews
         """.strip()
     )
 
     st.markdown("---")
     st.subheader("Contact")
     st.write(
-        "Email **[your.email@example.com]** to discuss the research, "
-        "request a live walkthrough, or set up a supervisor meeting. "
-        "Source code is available on the linked GitHub repository."
-    )
-    st.caption(
-        "Note: VisiNet was originally prototyped as a commercial pilot. "
-        "It is presented here as a research artefact; commercial "
-        "licensing terms are intentionally out of scope of this page."
+        "Source code and documentation are on the linked GitHub repository. "
+        "Use the sidebar to explore **Config Compare**, **Digital Twin**, "
+        "and **Ticket Metrics** with the built-in demo data."
     )
 
 
