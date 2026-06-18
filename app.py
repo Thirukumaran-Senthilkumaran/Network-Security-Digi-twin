@@ -185,14 +185,26 @@ def _render_quick_rule_mode_helpers() -> None:
     st.markdown('<div class="visinet-cc-step"><h3>3 · Quick mode</h3></div>', unsafe_allow_html=True)
     d1, d2, d3 = st.columns(3)
     with d1:
-        if st.button("Load High-Risk Demo", use_container_width=True):
-            apply_demo("high")
+        st.button(
+            "Load High-Risk Demo",
+            use_container_width=True,
+            on_click=apply_demo,
+            args=("high",),
+        )
     with d2:
-        if st.button("Load Medium-Risk Demo", use_container_width=True):
-            apply_demo("medium")
+        st.button(
+            "Load Medium-Risk Demo",
+            use_container_width=True,
+            on_click=apply_demo,
+            args=("medium",),
+        )
     with d3:
-        if st.button("Load Low-Risk Demo", use_container_width=True):
-            apply_demo("low")
+        st.button(
+            "Load Low-Risk Demo",
+            use_container_width=True,
+            on_click=apply_demo,
+            args=("low",),
+        )
 
     st.markdown(
         """
